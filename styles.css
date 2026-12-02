@@ -91,6 +91,21 @@ body {
   color: var(--text);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.job-link {
+  background: var(--primary);
+  color: white;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .lang-toggle {
   border: 1px solid var(--line);
   background: white;
