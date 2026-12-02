@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Emploi | Accès privé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     .login { width: min(400px, 92vw); margin: 12vh auto 0; }
-    .login h1 { font-size: 1.8rem; margin-top: 0; }
+    .login { padding: 2rem 1.6rem; }
+    .login h1 { font-size: 1.8rem; margin: 0 0 .4rem; }
+    .login .intro { color: var(--muted); margin: 0 0 1.4rem; }
     .login label { display: block; font-weight: 700; margin-top: 1rem; }
     .login input { display: block; box-sizing: border-box; width: 100%; margin-top: .35rem; padding: .7rem .85rem; font: inherit; font-size: 16px; color: var(--text); background: white; border: 1px solid #858b96; border-radius: .7rem; }
     .login button { width: 100%; margin-top: 1.3rem; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
@@ -20,6 +25,7 @@
 <body>
   <main class="login panel">
     <h1>Emploi</h1>
+    <p class="intro">Espace privé. Connecte-toi pour ouvrir ton suivi.</p>
     <form id="login">
       <label>Mail<input id="email" type="email" autocomplete="username" required autofocus /></label>
       <label>Mot de passe<input id="password" type="password" autocomplete="current-password" required /></label>
