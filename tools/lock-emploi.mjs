@@ -9,8 +9,15 @@ if (!email || !password) {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   email ||= await rl.question("Mail : ");
   password ||= await rl.question("Mot de passe (12 caractères minimum) : ");
+  const again = process.env.EMPLOI_PASSWORD ?? await rl.question("Retape le même mot de passe : ");
   rl.close();
+  if (again.trim() !== password.trim()) {
+    console.error("Les deux mots de passe sont différents. Rien n'a été changé, recommence.");
+    process.exit(1);
+  }
 }
+// Même normalisation que dans login-template.html.
+password = password.trim().normalize("NFC");
 if (!email.trim() || password.length < 12) {
   console.error("Mail vide ou mot de passe trop court (12 caractères minimum).");
   process.exit(1);
@@ -28,4 +35,4 @@ const b64 = (b) => Buffer.from(b).toString("base64");
 const payload = JSON.stringify({ iterations, salt: b64(salt), iv: b64(iv), data: b64(data) });
 const template = readFileSync(new URL("tools/login-template.html", root), "utf8");
 writeFileSync(new URL("emploi.html", root), template.replace("__PAYLOAD__", () => payload));
-console.log("emploi.html généré.");
+console.log(`emploi.html généré. Mail : ${email.trim().toLowerCase()} | mot de passe : ${password.length} caractères.`);

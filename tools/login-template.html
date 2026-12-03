@@ -16,6 +16,8 @@
     .login .intro { color: var(--muted); margin: 0 0 1.4rem; }
     .login label { display: block; font-weight: 700; margin-top: 1rem; }
     .login input { display: block; box-sizing: border-box; width: 100%; margin-top: .35rem; padding: .7rem .85rem; font: inherit; font-size: 16px; color: var(--text); background: white; border: 1px solid #858b96; border-radius: .7rem; }
+    .login .show { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin-top: .4rem; font-weight: 500; }
+    .login .show input { width: 20px; height: 20px; margin: 0; padding: 0; }
     .login button { width: 100%; margin-top: 1.3rem; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
     .login button:disabled { opacity: .6; cursor: wait; }
     .login .error { color: #b3261e; font-weight: 700; min-height: 1.55em; margin: .8rem 0 0; }
@@ -29,6 +31,7 @@
     <form id="login">
       <label>Mail<input id="email" type="email" autocomplete="username" required autofocus /></label>
       <label>Mot de passe<input id="password" type="password" autocomplete="current-password" required /></label>
+      <label class="show"><input id="show" type="checkbox" />Afficher le mot de passe</label>
       <button id="submit" class="btn btn-primary" type="submit">Accéder</button>
       <p id="error" class="error" role="alert"></p>
     </form>
@@ -44,6 +47,7 @@
       }
       const el = (id) => document.getElementById(id);
       const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+      el("show").addEventListener("change", (e) => { el("password").type = e.target.checked ? "text" : "password"; });
       el("login").addEventListener("submit", async (event) => {
         event.preventDefault();
         el("error").textContent = "";
@@ -52,7 +56,7 @@
         let html;
         try {
           const p = JSON.parse(el("payload").textContent);
-          const secret = new TextEncoder().encode(el("email").value.trim().toLowerCase() + "\n" + el("password").value);
+          const secret = new TextEncoder().encode(el("email").value.trim().toLowerCase() + "\n" + el("password").value.trim().normalize("NFC"));
           const base = await crypto.subtle.importKey("raw", secret, "PBKDF2", false, ["deriveKey"]);
           const key = await crypto.subtle.deriveKey(
             { name: "PBKDF2", hash: "SHA-256", salt: bytes(p.salt), iterations: p.iterations },
